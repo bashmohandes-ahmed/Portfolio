@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmed Farag Portfolio</title>
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: #181e29;
+      margin: 0;
+      color: #fff;
+      font-size: 18px;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      height: 60px;
+      background: #23293c;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .navbar-brand .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: #3c7aff;
+      color: #fff;
+      font-weight: bold;
+      font-size: 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+    }
+    .navbar-brand .brand-name {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #fff;
+    }
+    .navbar-links {
+      display: flex;
+      gap: 20px;
+    }
+    .navbar-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: color 0.2s;
+    }
+    .navbar-links a:hover {
+      color: #3c7aff;
+    }
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #3c7aff;
+      margin-bottom: 30px;
+    }
+    p {
+      text-align: center;
+      font-size: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto 40px auto;
+      line-height: 1.8;
+    }
+    .about-logos img {
+      height: 120px;
+      width: 120px;
+      border-radius: 50%;
+      margin: 10px;
+      border: 3px solid #3c7aff;
+    }
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .tech-card {
+      background: #232838;
+      border-radius: 10px;
+      padding: 22px 18px;
+      box-shadow: 0 2px 12px rgba(44,26,94,0.12);
+      min-height: 150px;
+    }
+    .tech-card h3 {
+      color: #3c7aff;
+      margin-bottom: 12px;
+      font-size: 1.7rem;
+    }
+    .tech-card ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .tech-card ul li {
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+    .timeline {
+      position: relative;
+      max-width: 950px;
+      margin: 0 auto;
+      padding: 10px 0;
+    }
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background: #28304a;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -2px;
+    }
+    .timeline-item {
+      padding: 20px 40px;
+      width: 50%;
+      position: relative;
+    }
+    .timeline-item.left {
+      left: 0;
+      text-align: right;
+    }
+    .timeline-item.right {
+      left: 50%;
+      text-align: left;
+    }
+    .timeline-content {
+      background: #231d37;
+      border-radius: 10px;
+      padding: 24px 26px;
+      box-shadow: 0 6px 32px rgba(44,26,94,0.18);
+      color: #fff;
+      margin-bottom: 35px;
+    }
+    .timeline-content img {
+      height: 60px;
+      width: 60px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      border: 2px solid #3c7aff33;
+      display: block;
+    }
+
+    /* Projects Marquee */
+    .projects-marquee {
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      width: 100%;
+      border-top: 2px solid #3c7aff;
+      border-bottom: 2px solid #3c7aff;
+      padding: 20px 0;
+    }
+    .projects-marquee .project-card {
+      display: inline-block;
+      background: #231d37;
+      border-radius: 12px;
+      padding: 26px 22px;
+      box-shadow: 0 4px 16px rgba(44,26,94,0.15);
+      color: #fff;
+      margin: 0 20px;
+      width: 300px;
+      vertical-align: top;
+    }
+    .projects-marquee .project-image img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .projects-marquee .project-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .tech-used {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .tech-used span {
+      background: #3c7aff;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+    .tech-used .html-only {
+      background: #28a745;
+    }
+    @keyframes scroll {
+      0% {
+        transform: translateX(100%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+    .scrolling-wrapper {
+      display: flex;
+      animation: scroll 20s linear infinite;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="brand-icon">A</div>
+      <div class="brand-name">Ahmed Farag</div>
+    </div>
+    <div class="navbar-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- About Me Section -->
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        I'm a proactive computer engineering student at Mansoura National University, Egypt, with a passion for leveraging technology to solve real-world problems. 
+        My expertise spans AI, robotics, and embedded systems, and I have hands-on experience developing software for autonomous vehicles and IoT projects.
+      </p>
+    </section>
+
+    <!-- Technical Expertise Section -->
+    <section id="technologies">
+      <h2>Technical Expertise</h2>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h3>Programming Languages</h3>
+          <ul>
+            <li>Java</li>
+            <li>Python</li>
+            <li>C</li>
+            <li>C++</li>
+            <li>CSS</li>
+          </ul>
+        </div>
+        <div class="tech-card">
+          <h3>Frameworks & Technologies</h3>
+          <ul>
+            <li>Express.js</li>
+            <li>MySQL</li>
+          </ul>
+        </div>
+        <div class="tech-card">
+          <h3>Development Tools</h3>
+          <ul>
+            <li>Visual Studio Code</li>
+            <li>Git & GitHub</li>
+          </ul>
+        </div>
+        <div class="tech-card">
+          <h3>Languages</h3>
+          <ul>
+            <li>English (Fluent)</li>
+            <li>Arabic (Native)</li>
+            <li>German (A2)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <img src="images/aa-logo.png" alt="A&A Logo">
+            <h3>A&A</h3>
+            <p>Software Engineer | Aug 2024 – Present</p>
+            <ul>
+              <li>Worked remotely on part-time software engineering projects.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item right">
+          <div class="timeline-content">
+            <img src="images/formula-logo.png" alt="MNU Formula Logo">
+            <h3>Formula MNU</h3>
+            <p>Software & Autonomous Team | Nov 2024 – Present</p>
+            <ul>
+              <li>Worked in the engine team to develop software for the engine.</li>
+              <li>Contributed to the autonomous systems team.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <img src="images/breakinpoint-logo.png" alt="Breakin Point Logo">
+            <h3>Breakin Point</h3>
+            <p>Hardware Camp Member | Feb 2025 – Mar 2025</p>
+            <ul>
+              <li>Participated in hardware design workshops.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects-marquee">
+        <div class="scrolling-wrapper">
+          <div class="project-card">
+            <div class="project-title">DevOps Pipeline Visualizer</div>
+            <div class="project-image">
+              <img src="images/devops-pipeline-project.jpg" alt="DevOps Pipeline Visualizer Project">
+            </div>
+            <p>A visual tool for designing and exporting CI/CD pipelines. Features an intuitive interface for adding, editing, and removing pipeline stages.</p>
+            <div class="tech-used">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JS</span>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-title">Currency Exchange Platform</div>
+            <div class="project-image">
+              <img src="images/currency-exchange-project.jpg" alt="Currency Exchange Project">
+            </div>
+            <p>A platform for currency conversion and price tracking. Allows users to convert between currencies, view exchange rates, and check gold and metal prices.</p>
+            <div class="tech-used">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JS</span>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-title">Babysitting Service</div>
+            <div class="project-image">
+              <img src="images/babysitting-project.jpg" alt="Babysitting Service Project">
+            </div>
+            <p>Trusted care for children in USA & Canada. Designed a user-friendly form for booking babysitters with essential details like hours needed, contact info, and address.</p>
+            <div class="tech-used">
+              <span class="html-only">HTML</span>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-title">Student Engineering Competition Project</div>
+            <p>Nov 2024</p>
+            <ul>
+              <li>Developed engine software for a Formula Car.</li>
+              <li>Worked on an electric car to make it self-driving.</li>
+            </ul>
+            <div class="tech-used">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JS</span>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-title">Smart Fire-Detection Robot Car</div>
+            <p>Oct 2024</p>
+            <ul>
+              <li>Designed and developed a robotic car with sensors for fire detection.</li>
+              <li>Integrated MQ-2 sensors, DHT11 temperature sensors, and Bluetooth modules.</li>
+            </ul>
+            <div class="tech-used">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <form class="contact-form" onsubmit="sendEmail(event)">
+        <input type="text" id="name" placeholder="Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <textarea id="message" placeholder="Message" rows="6" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    function sendEmail(event) {
+      event.preventDefault(); // Prevent form submission
+      
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+
+      // Create mailto link dynamically
+      const mailtoLink = `mailto:ahmedusamaofficial1@gmail.com?subject=Message from ${name}&body=Email: ${email}%0A%0A${message}`;
+      
+      // Open mail client
+      window.location.href = mailtoLink;
+    }
+  </script>
+</body>
+</html>
