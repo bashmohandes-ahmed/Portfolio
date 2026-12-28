@@ -18,8 +18,8 @@ static snapshot page that works anywhere with zero build step.
   platform, Python/FastAPI, in active development),
   [PayLedger](https://github.com/bashmohandes-ahmed/payledger) (double-entry
   payment ledger, Go, in active development),
-  [Farag Hotel](https://github.com/bashmohandes-ahmed/Farag-Hotel) (hotel
-  booking platform, [live demo](https://bashmohandes-ahmed.github.io/Farag-Hotel/)),
+  Farag Hotel (hotel booking platform, source private,
+  [live demo](https://bashmohandes-ahmed.github.io/Farag-Hotel/)),
   and [SouqSphere](https://souqsphere.vercel.app) (e-commerce storefront).
 
 ## Run it
